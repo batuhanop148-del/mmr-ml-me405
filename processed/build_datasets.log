@@ -1,0 +1,47 @@
+fold 0: 422 s
+fold 1: 416 s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/home/claude/mmr-ml/scripts/build_datasets.py", line 39, in sim_job
+    F, fn, fm, ff = feats(X, ms)
+                    ~~~~~^^^^^^^
+  File "/home/claude/mmr-ml/scripts/build_datasets.py", line 24, in feats
+    out = [FE.window_features(x, FS, ms) for x in X]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/mmr-ml/scripts/features.py", line 56, in window_features
+    sol = least_squares(B._damped_resid, [f_fft, 3.0], args=(Xn, t),
+                        bounds=([B.BAND[0], -50.0], [B.BAND[1], 200.0]))
+  File "/usr/local/lib/python3.13/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py", line 901, in least_squares
+    raise ValueError("Initial guess is outside of provided bounds")
+ValueError: Initial guess is outside of provided bounds
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/mmr-ml/scripts/build_datasets.py", line 56, in <module>
+    for msg in ex.map(sim_job, [0, 1, 2, 3, 4, "final"]):
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+ValueError: Initial guess is outside of provided bounds

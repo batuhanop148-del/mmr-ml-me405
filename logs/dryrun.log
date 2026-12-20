@@ -1,0 +1,18 @@
+run_exp2.py on /mnt/user-data/uploads/Exp1_MMRS.h5 (50 recordings, fs 61035.2 Hz), dry run: True
+free fits: 50/50 ok; constrained at f_nat 810.377 Hz, D 5.683 1/s  [207 s]
+label fits failing the sensitivity rule: 0 (per level: {0: 0, 1: 0, 2: 0, 3: 0, 4: 0})  [304 s]
+final models: GBM real (145 iterations), RF white (leaf 20)
+windows: 4936 ({16: 1048, 20: 1030, 25: 1007, 33: 971, 50: 880}); comparator fallback used in 0 windows  [454 s]
+PRIMARY H1: free-label outcome 'inconclusive', constrained 'smaller than delta shown' -> claim: inconclusive (label-dependent)
+   HL 0.0110 Hz, 90 % interval [-0.0004, 0.0224], direction p 0.0625
+PRIMARY H2: free-label outcome 'inconclusive', constrained 'inconclusive' -> claim: inconclusive
+   HL 0.0132 Hz, 90 % interval [0.0042, 0.0362], direction p 0.0312
+label shift s2 per length (max |level mean|): {"16": 0.0223, "20": 0.0239, "25": 0.0229, "33": 0.0229, "50": 0.024}
+method     cmp  ml_real  ml_white
+win_ms                           
+16      0.0499   0.0361    0.0380
+20      0.0556   0.0292    0.0291
+25      0.0670   0.0232    0.0262
+33      0.0913   0.0206    0.0226
+50      0.1646   0.0189    0.0217
+done in 691 s
