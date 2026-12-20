@@ -20,7 +20,7 @@ output of the single locked run. Set `RUN_FULL = True` to rebuild everything fro
 | `ME405_Ozcan_MMR_notebook.ipynb` | Project notebook (runs with Restart & Run All) |
 | `scripts/` | All code: physical model and fits, noise model, simulator, baselines, features, cross-validation, statistics, final test, post-hoc analyses, figures |
 | `preregistration.md` | Locked protocol, prediction and decision log (locked before the Exp2 run) |
-| `SHA256SUMS_locked.txt` | SHA-256 of the 17 locked files listed in `preregistration.md` (section D) |
+| `SHA256SUMS_locked.txt` | SHA-256 of the 17 locked repository files listed in `preregistration.md` (section D); the 18th locked file, `Exp2_MMRS.h5`, is not in the repository, its hash is in `data/README.md` |
 | `processed/` | Exp1 fits, noise residuals, simulated feature datasets, CV results, power analysis |
 | `results_exp2/` | Output of the single Exp2 run and the post-hoc (exploratory) analyses |
 | `dryrun_exp1/` | Dry run of `run_exp2.py` on Exp1 (pipeline check, not a test) |

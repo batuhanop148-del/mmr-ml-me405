@@ -13,8 +13,9 @@ The raw recordings are not stored in this repository. They are the open dataset 
 
 ## Content
 - Sensor MMR S (resonance about 811 Hz), three receive coil channels.
-- `/data`: float32 array (recordings, channels, samples); 122 064 samples per recording.
-- Sampling rate: `/sequence/baseFrequency / /sequence/decimation` = 61 035.16 Hz (2.0 s per recording).
+- `/data`: float32 array (recordings, channels, samples): Exp1 (50, 3, 122 064) = 2.0 s per recording,
+  Exp2 (250, 3, 18 312) = 0.3 s per recording.
+- Sampling rate: `/sequence/baseFrequency / /sequence/decimation` = 61 035.16 Hz.
 - Units: induced coil voltage in volts. The HDF5 file stores no unit attribute; the unit is taken from the
   authors' code (github.com/IBIResearch/MMR-Parameter-Estimation, `example.jl` labels the signal `s(t) / V`).
 - Exp1: 5 excitation levels x 10 recordings (50). Used for simulator calibration and cross-validation.

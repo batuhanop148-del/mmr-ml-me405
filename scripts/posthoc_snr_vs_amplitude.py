@@ -36,7 +36,8 @@ def run(sweep, phi, gain, seed):
                      gain_hz=e_c - e_m, ci_lo=lo, ci_hi=hi, gain_rel=(e_c - e_m) / e_c))
 def plot(df, path):
     """Relative ML gain (% of comparator error, 95 % bootstrap interval) for both sweeps."""
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3), sharey=True)
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 6.5, "xtick.labelsize": 7, "ytick.labelsize": 7})
+    fig, ax = plt.subplots(1, 2, figsize=(3.9, 1.65), sharey=True)
     for a, (sw, g) in zip(ax, df.groupby("sweep", sort=False)):
         snr_sweep = sw.startswith("SNR")
         x = g.snr_ch0 if snr_sweep else g.phi_deg
@@ -45,8 +46,8 @@ def plot(df, path):
         a.axhline(0, color="0.6", lw=0.6)
         if snr_sweep:
             a.set_xscale("log"); a.set_xticks([20, 50, 100, 200, 500]); a.set_xticklabels(["20", "50", "100", "200", "500"]); a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-        a.set(title=sw, xlabel="SNR, channel 0 (signal rms / noise rms)" if snr_sweep else r"$\varphi_\mathrm{amp}$ / deg")
-    ax[0].set_ylabel("ML gain / % of comparator error")
+        a.set(title=sw, xlabel="SNR, channel 0" if snr_sweep else r"$\varphi_\mathrm{amp}$ / deg")
+    ax[0].set_ylabel("ML gain / %")
     fig.tight_layout(); fig.savefig(path, dpi=200)
 
 
